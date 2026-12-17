@@ -1,7 +1,7 @@
 """
 Test Modbus packet flow through P4 switch.
 Run from msdac1 node inside Mininet:
-  msdac1 python3 /home/rajesh/kavachnet/test_modbus.py
+  msdac1 python3 test_modbus.py
 """
 import socket
 import struct
