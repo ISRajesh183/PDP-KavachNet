@@ -71,7 +71,7 @@ print(f'  Est. 99th 1-way: {p99/2:.3f} ms')
 print(f'{"="*50}')
 
 # Save to CSV for statistical analysis
-with open('/home/rajesh/kavachnet/latency_results.csv', 'w') as f:
+with open('latency_results.csv', 'w') as f:
     f.write('packet_id,rtt_ms,oneway_ms\n')
     for i, v in enumerate(latencies):
         f.write(f'{i+1},{v:.4f},{v/2:.4f}\n')
