@@ -39,26 +39,47 @@ kavachnet/
 ├── attacks/
 
 │ ├── test_modbus.py # Legitimate traffic test
+
 │ ├── test_replay.py # Replay detection test
+
 │ ├── test_implausible.py # Implausible value test
+
 │ ├── test_forged_source.py # Forged source test
+
 │ └── test_heartbeat.py # Heartbeat suppression test
+
 ├── dashboard/
+
 │ ├── index.html # Web UI (port 8888)
+
 │ └── server.py # Dashboard HTTP server
+
 ├── sumo/
+
 │ ├── kavachnet.sumocfg # SUMO simulation config
+
 │ ├── kavachnet.net.xml # T-junction railway network
+
 │ └── kavachnet.rou.xml # 3-train route definitions
+
 ├── kavachnet_topo.py # Mininet topology + auto rule loading
+
 ├── modbus_bridge.py # SUMO TraCI → Modbus TCP bridge
+
 ├── modbus_server.py # CIU Modbus server (persistent)
+
 ├── attack_demo.py # Full 4-attack demo script
+
 ├── suppression_monitor.py # Control plane suppression detector
+
 ├── alert_writer.py # Alert file writer for dashboard
+
 ├── control_plane.py # Alert reasoning module
+
 ├── start_dashboard.sh # Dashboard startup script
+
 ├── p4_mininet.py # P4Switch class for Mininet
+
 └── netstat.py # Port check utility (p4_mininet dep)
 
 ---
