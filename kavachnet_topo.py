@@ -4,15 +4,13 @@ import subprocess
 import threading
 import time
 
-sys.path.insert(0, '/home/rajesh/kavachnet')
-
 from mininet.net import Mininet
 from mininet.topo import Topo
 from mininet.log import setLogLevel, info
 from mininet.cli import CLI
 from p4_mininet import P4Switch, P4Host
 
-P4_JSON     = '/home/rajesh/kavachnet/p4/build/kavachnet_v6.json'
+P4_JSON     = 'p4/build/kavachnet_v6.json'
 BMV2_PATH   = 'simple_switch'
 THRIFT_PORT = 9090
 
