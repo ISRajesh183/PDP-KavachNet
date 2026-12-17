@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <vType id="IndianRailwaysTrain"
+           vClass="rail"
+           length="200"
+           maxSpeed="27.7"
+           accel="0.5"
+           decel="0.5"
+           sigma="0.0"/>
+
+    <!-- Route A to B: horizontal track -->
+    <route id="route_A_to_B" edges="track_A_X track_X_B"/>
+
+    <!-- Route A to C: branches down at junction -->
+    <route id="route_A_to_C" edges="track_A_X track_X_C"/>
+
+    <!-- Train 1: A to B -->
+    <vehicle id="Train_1"
+             type="IndianRailwaysTrain"
+             route="route_A_to_B"
+             depart="0"
+             departSpeed="max"/>
+
+    <!-- Train 2: A to C — tests junction point machine -->
+    <vehicle id="Train_2"
+             type="IndianRailwaysTrain"
+             route="route_A_to_C"
+             depart="30"
+             departSpeed="max"/>
+
+    <!-- Train 3: A to B -->
+    <vehicle id="Train_3"
+             type="IndianRailwaysTrain"
+             route="route_A_to_B"
+             depart="100"
+             departSpeed="max"/>
+
+</routes>

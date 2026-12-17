@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nodes>
+    <node id="stationA"  x="0.0"    y="0.0"    type="rail_signal"/>
+    <node id="junctionX" x="1000.0" y="0.0"    type="rail_signal"/>
+    <node id="stationB"  x="2000.0" y="0.0"    type="rail_signal"/>
+    <node id="stationC"  x="1000.0" y="-1000.0" type="rail_signal"/>
+</nodes>
+

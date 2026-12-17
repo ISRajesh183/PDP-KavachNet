@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-07-27T13:18:15.311111+05:30 by Eclipse SUMO netconvert 1.27.1
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="kavachnet.nod.xml"/>
+        <edge-files value="kavachnet.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="kavachnet.net.xml"/>
+    </output>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,1000.00" convBoundary="0.00,0.00,2000.00,1000.00" origBoundary="0.00,-1000.00,2000.00,0.00" projParameter="!"/>
+
+    <edge id=":junctionX_0" function="internal">
+        <lane id=":junctionX_0_0" index="0" allow="rail" speed="5.75" length="5.00" shape="995.30,998.40 996.66,998.21 997.62,997.62 998.21,996.66 998.40,995.30"/>
+    </edge>
+    <edge id=":junctionX_1" function="internal">
+        <lane id=":junctionX_1_0" index="0" allow="rail" speed="27.70" length="6.20" shape="995.30,998.40 1001.50,998.40"/>
+    </edge>
+
+    <edge id="track_A_X" from="stationA" to="junctionX" priority="1">
+        <lane id="track_A_X_0" index="0" allow="rail" speed="27.70" length="995.30" shape="0.00,998.40 995.30,998.40"/>
+    </edge>
+    <edge id="track_X_B" from="junctionX" to="stationB" priority="1">
+        <lane id="track_X_B_0" index="0" allow="rail" speed="27.70" length="998.50" shape="1001.50,998.40 2000.00,998.40"/>
+    </edge>
+    <edge id="track_X_C" from="junctionX" to="stationC" priority="1">
+        <lane id="track_X_C_0" index="0" allow="rail" speed="27.70" length="995.30" shape="998.40,995.30 998.40,0.00"/>
+    </edge>
+
+    <junction id="junctionX" type="rail_signal" x="1000.00" y="1000.00" incLanes="track_A_X_0" intLanes=":junctionX_0_0 :junctionX_1_0" shape="1001.50,1000.00 1001.50,996.80 1000.67,996.63 1000.38,996.42 1000.17,996.13 1000.04,995.76 1000.00,995.30 996.80,995.30 996.63,996.13 996.42,996.42 996.13,996.63 995.76,996.76 995.30,996.80 995.30,1000.00">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="stationA" type="dead_end" x="0.00" y="1000.00" incLanes="" intLanes="" shape="0.00,1000.00 0.00,996.80"/>
+    <junction id="stationB" type="dead_end" x="2000.00" y="1000.00" incLanes="track_X_B_0" intLanes="" shape="2000.00,996.80 2000.00,1000.00"/>
+    <junction id="stationC" type="dead_end" x="1000.00" y="0.00" incLanes="track_X_C_0" intLanes="" shape="996.80,0.00 1000.00,0.00"/>
+
+    <connection from="track_A_X" to="track_X_C" fromLane="0" toLane="0" via=":junctionX_0_0" tl="junctionX" linkIndex="0" dir="r" state="O"/>
+    <connection from="track_A_X" to="track_X_B" fromLane="0" toLane="0" via=":junctionX_1_0" tl="junctionX" linkIndex="1" dir="s" state="O"/>
+
+    <connection from=":junctionX_0" to="track_X_C" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":junctionX_1" to="track_X_B" fromLane="0" toLane="0" dir="s" state="M"/>
+
+</net>

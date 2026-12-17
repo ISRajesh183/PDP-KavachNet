@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges>
+    <edge id="track_A_X" from="stationA"  to="junctionX" 
+          priority="1" numLanes="1" speed="27.7" allow="rail"/>
+    <edge id="track_X_B" from="junctionX" to="stationB"  
+          priority="1" numLanes="1" speed="27.7" allow="rail"/>
+    <edge id="track_X_C" from="junctionX" to="stationC"  
+          priority="1" numLanes="1" speed="27.7" allow="rail"/>
+</edges>

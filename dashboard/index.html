@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KavachNet — Railway OT Security Dashboard</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #0a0e1a;
+    color: #e0e6f0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    background: #0d1b2a;
+    border-bottom: 2px solid #1e3a5f;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  header h1 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #4fc3f7;
+    letter-spacing: 1px;
+  }
+  header .subtitle {
+    font-size: 12px;
+    color: #7a9bbf;
+    margin-top: 2px;
+  }
+  .status-bar {
+    display: flex;
+    gap: 24px;
+    margin-left: auto;
+    align-items: center;
+  }
+  .status-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #7a9bbf;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #4caf50;
+    animation: pulse 2s infinite;
+  }
+  .dot.red { background: #f44336; animation: none; }
+  @keyframes pulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .main {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    grid-template-rows: auto 1fr;
+    gap: 1px;
+    flex: 1;
+    background: #1a2332;
+    overflow: hidden;
+  }
+  .panel {
+    background: #0d1b2a;
+    padding: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .panel-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #4fc3f7;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #1e3a5f;
+    padding-bottom: 8px;
+  }
+
+  /* Network topology */
+  .topology {
+    grid-row: 1;
+    grid-column: 1;
+  }
+  .network-svg {
+    width: 100%;
+    height: 200px;
+  }
+  .node-label {
+    font-size: 10px;
+    fill: #a0b8d0;
+    text-anchor: middle;
+  }
+  .node-circle {
+    stroke-width: 2;
+    cursor: pointer;
+  }
+  .link-line {
+    stroke: #1e3a5f;
+    stroke-width: 2;
+  }
+  .link-line.active {
+    stroke: #4fc3f7;
+    stroke-width: 2;
+    animation: flow 1s linear infinite;
+  }
+  .link-line.attack {
+    stroke: #f44336;
+    stroke-width: 2;
+    animation: flow 0.5s linear infinite;
+  }
+  @keyframes flow {
+    0% { stroke-dashoffset: 20; }
+    100% { stroke-dashoffset: 0; }
+  }
+
+  /* Stats row */
+  .stats {
+    grid-row: 1;
+    grid-column: 2;
+    display: grid;
+    grid-template-rows: repeat(5, 1fr);
+    gap: 1px;
+    padding: 0;
+    background: #1a2332;
+  }
+  .stat-box {
+    background: #0d1b2a;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .stat-label {
+    font-size: 10px;
+    color: #7a9bbf;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #4fc3f7;
+    line-height: 1.2;
+  }
+  .stat-value.red { color: #f44336; }
+  .stat-value.green { color: #4caf50; }
+
+  /* Alert feed */
+  .alerts {
+    grid-row: 2;
+    grid-column: 1 / 3;
+    overflow-y: auto;
+  }
+  .alert-feed {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .alert-card {
+    border-radius: 4px;
+    padding: 12px 16px;
+    border-left: 4px solid;
+    background: #0a1520;
+    animation: slideIn 0.3s ease;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-10px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  .alert-card.HIGH {
+    border-color: #f44336;
+    background: #1a0a0a;
+  }
+  .alert-card.MEDIUM {
+    border-color: #ff9800;
+    background: #1a1200;
+  }
+  .alert-card.INFO {
+    border-color: #4fc3f7;
+    background: #0a1520;
+  }
+  .alert-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .alert-type {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .alert-card.HIGH .alert-type { color: #f44336; }
+  .alert-card.MEDIUM .alert-type { color: #ff9800; }
+  .alert-card.INFO .alert-type { color: #4fc3f7; }
+  .alert-time {
+    font-size: 10px;
+    color: #4a6a8a;
+  }
+  .alert-summary {
+    font-size: 13px;
+    color: #c0d4e8;
+    margin-bottom: 4px;
+  }
+  .alert-detail {
+    font-size: 11px;
+    color: #6a8aaa;
+    line-height: 1.4;
+  }
+  .alert-action {
+    font-size: 11px;
+    color: #f44336;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .alert-card.INFO .alert-action { color: #4fc3f7; }
+  .empty-state {
+    color: #3a5a7a;
+    font-size: 13px;
+    text-align: center;
+    padding: 40px;
+  }
+
+  /* Message log */
+  .msglog {
+    grid-row: 2;
+    grid-column: 2;
+  }
+  .msg-item {
+    font-size: 10px;
+    color: #5a8aaa;
+    padding: 3px 0;
+    border-bottom: 1px solid #0d1b2a;
+    font-family: monospace;
+  }
+  .msg-item.highlight { color: #4fc3f7; }
+  .msg-item.attack { color: #f44336; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>🛡 KavachNet</h1>
+    <div class="subtitle">Railway OT Network Security — P4 Inline Detection</div>
+  </div>
+  <div class="status-bar">
+    <div class="status-item">
+      <div class="dot" id="p4-dot"></div>
+      <span>P4 Switch</span>
+    </div>
+    <div class="status-item">
+      <div class="dot" id="ciu-dot"></div>
+      <span>CIU Server</span>
+    </div>
+    <div class="status-item">
+      <div class="dot" id="sumo-dot"></div>
+      <span>SUMO</span>
+    </div>
+    <div class="status-item" style="margin-left:16px; font-size:13px; color:#4fc3f7" id="clock"></div>
+  </div>
+</header>
+
+<div class="main">
+
+  <!-- Network topology -->
+  <div class="panel topology">
+    <div class="panel-title">Station LAN Topology — OFC Ring</div>
+    <svg class="network-svg" id="topo-svg" viewBox="0 0 700 180">
+      <!-- P4 Switch center -->
+      <rect x="310" y="70" width="80" height="40" rx="6"
+            fill="#0d2a4a" stroke="#4fc3f7" stroke-width="2"/>
+      <text x="350" y="88" text-anchor="middle"
+            font-size="10" fill="#4fc3f7" font-weight="bold">BMv2</text>
+      <text x="350" y="102" text-anchor="middle"
+            font-size="9" fill="#7a9bbf">P4 Switch</text>
+
+      <!-- Nodes -->
+      <!-- CIU -->
+      <line x1="350" y1="70" x2="350" y2="30" class="link-line" id="link-ciu"/>
+      <circle cx="350" cy="20" r="14" fill="#0d2a4a"
+              stroke="#4caf50" stroke-width="2" id="node-ciu"/>
+      <text x="350" y="24" class="node-label" font-size="9">CIU</text>
+
+      <!-- OC-1 -->
+      <line x1="310" y1="80" x2="200" y2="50" class="link-line" id="link-oc1"/>
+      <circle cx="190" cy="45" r="14" fill="#0d2a4a"
+              stroke="#2196f3" stroke-width="2"/>
+      <text x="190" y="49" class="node-label" font-size="8">OC-1</text>
+
+      <!-- OC-2 -->
+      <line x1="310" y1="90" x2="130" y2="100" class="link-line" id="link-oc2"/>
+      <circle cx="118" cy="100" r="14" fill="#0d2a4a"
+              stroke="#2196f3" stroke-width="2"/>
+      <text x="118" y="104" class="node-label" font-size="8">OC-2</text>
+
+      <!-- OC-3 -->
+      <line x1="310" y1="100" x2="190" y2="150" class="link-line" id="link-oc3"/>
+      <circle cx="190" cy="158" r="14" fill="#0d2a4a"
+              stroke="#2196f3" stroke-width="2"/>
+      <text x="190" y="162" class="node-label" font-size="8">OC-3</text>
+
+      <!-- MSDAC-1 -->
+      <line x1="390" y1="80" x2="500" y2="50" class="link-line" id="link-msdac1"/>
+      <circle cx="512" cy="45" r="14" fill="#0d2a4a"
+              stroke="#9c27b0" stroke-width="2"/>
+      <text x="512" y="49" class="node-label" font-size="7">MSDAC1</text>
+
+      <!-- MSDAC-2 -->
+      <line x1="390" y1="90" x2="570" y2="100" class="link-line" id="link-msdac2"/>
+      <circle cx="582" cy="100" r="14" fill="#0d2a4a"
+              stroke="#9c27b0" stroke-width="2"/>
+      <text x="582" y="104" class="node-label" font-size="7">MSDAC2</text>
+
+      <!-- VDU -->
+      <line x1="390" y1="100" x2="510" y2="150" class="link-line" id="link-vdu"/>
+      <circle cx="512" cy="158" r="14" fill="#0d2a4a"
+              stroke="#ff9800" stroke-width="2"/>
+      <text x="512" y="162" class="node-label" font-size="8">VDU</text>
+
+      <!-- Attacker -->
+      <line x1="350" y1="110" x2="350" y2="158"
+            class="link-line" id="link-attacker"
+            stroke-dasharray="4,4"/>
+      <circle cx="350" cy="165" r="12" fill="#2a0a0a"
+              stroke="#f44336" stroke-width="2" id="node-attacker"/>
+      <text x="350" y="169" class="node-label"
+            font-size="8" fill="#f44336">ATK</text>
+    </svg>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat-box">
+      <div class="stat-label">Packets Forwarded</div>
+      <div class="stat-value green" id="stat-forwarded">0</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Attacks Detected</div>
+      <div class="stat-value red" id="stat-attacks">0</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Packets Dropped</div>
+      <div class="stat-value red" id="stat-dropped">0</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">Last Detection</div>
+      <div class="stat-value"
+           style="font-size:12px; color:#4fc3f7"
+           id="stat-rule">—</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">P4 Latency (1-way)</div>
+      <div class="stat-value"
+           style="font-size:18px; color:#4caf50"
+           id="stat-latency">— ms</div>
+    </div>
+  </div>
+
+  <!-- Alert feed -->
+  <div class="panel alerts">
+    <div class="panel-title">Security Alert Feed — Real-time P4 Detection Events</div>
+    <div class="alert-feed" id="alert-feed">
+      <div class="empty-state" id="empty-msg">
+        No alerts — all traffic nominal. Waiting for events...
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// Dashboard state
+let forwarded = 0;
+let attacks   = 0;
+let dropped   = 0;
+
+// Clock
+setInterval(() => {
+  document.getElementById('clock').textContent =
+    new Date().toLocaleTimeString();
+}, 1000);
+
+// Track seen alerts to prevent duplicates
+const seenAlerts = new Set();
+
+// Fetch alerts from local server
+async function fetchAlerts() {
+  try {
+    const r = await fetch('/alerts');
+    if (!r.ok) return;
+    const data = await r.json();
+    if (data.alerts && data.alerts.length > 0) {
+      data.alerts.forEach(alert => {
+        const key = alert.timestamp + alert.alert_type + (alert.raw ? alert.raw.unit_id : '');
+        if (!seenAlerts.has(key)) {
+          seenAlerts.add(key);
+          addAlert(alert);
+        }
+      });
+    }
+    if (data.stats) {
+      forwarded = data.stats.forwarded;
+      attacks   = data.stats.attacks;
+      dropped   = data.stats.dropped;
+      document.getElementById('stat-forwarded').textContent = forwarded;
+      document.getElementById('stat-attacks').textContent   = attacks;
+      document.getElementById('stat-dropped').textContent   = dropped;
+      if (data.stats && data.stats.latency_ms !== undefined) {
+        document.getElementById('stat-latency').textContent =
+          data.stats.latency_ms.toFixed(3) + ' ms';
+      }
+    }
+  } catch(e) {}
+}
+
+function addAlert(alert) {
+  const feed = document.getElementById('alert-feed');
+  const empty = document.getElementById('empty-msg');
+  if (empty) empty.remove();
+  // Update last detection label
+  const ruleEl = document.getElementById('stat-rule');
+  if (ruleEl) ruleEl.textContent = alert.alert_type.replace('_', ' ');
+
+  const card = document.createElement('div');
+  card.className = `alert-card ${alert.severity}`;
+  card.innerHTML = `
+    <div class="alert-header">
+      <span class="alert-type">⚠ ${alert.alert_type}</span>
+      <span class="alert-time">${alert.timestamp}</span>
+    </div>
+    <div class="alert-summary">${alert.summary}</div>
+    <div class="alert-detail">${alert.detail}</div>
+    <div class="alert-action">${alert.action}</div>
+  `;
+  feed.prepend(card);
+
+  // Flash attacker node
+  if (alert.severity === 'HIGH') {
+    const atk = document.getElementById('node-attacker');
+    atk.style.fill = '#4a0a0a';
+    setTimeout(() => atk.style.fill = '#2a0a0a', 500);
+
+    // Flash attacker link red
+    const lnk = document.getElementById('link-attacker');
+    lnk.classList.add('attack');
+    setTimeout(() => lnk.classList.remove('attack'), 3000);
+  }
+}
+
+// Animate normal traffic links
+function animateNormalTraffic() {
+  const links = ['link-msdac1', 'link-msdac2', 'link-oc1',
+                 'link-oc2', 'link-oc3', 'link-ciu'];
+  links.forEach(id => {
+    const el = document.getElementById(id);
+    el.classList.add('active');
+    el.style.strokeDasharray = '6,4';
+    setTimeout(() => {
+      el.classList.remove('active');
+      el.style.strokeDasharray = '';
+    }, 800);
+  });
+}
+setInterval(animateNormalTraffic, 2000);
+
+// Poll for alerts every second
+setInterval(fetchAlerts, 1000);
+</script>
+</body>
+</html>
