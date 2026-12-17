@@ -7,7 +7,7 @@ the register value is UNCHANGED across consecutive polls.
 If unchanged for > threshold_ms of real elapsed time → suppression.
 """
 import subprocess, time, sys, os
-sys.path.insert(0, '/home/rajesh/kavachnet')
+sys.path.insert(0, '.')
 
 THRESHOLD_MS  = 1500
 POLL_INTERVAL = 0.3
