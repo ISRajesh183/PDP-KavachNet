@@ -4,12 +4,12 @@
 <sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
 
     <input>
-        <net-file value="/home/rajesh/kavachnet/sumo/kavachnet.net.xml"/>
-        <route-files value="/home/rajesh/kavachnet/sumo/kavachnet.rou.xml"/>
+        <net-file value="sumo/kavachnet.net.xml"/>
+        <route-files value="sumo/kavachnet.rou.xml"/>
     </input>
 
     <output>
-        <fcd-output value="/home/rajesh/kavachnet/sumo/kavachnet_trace.xml"/>
+        <fcd-output value="sumo/kavachnet_trace.xml"/>
     </output>
 
     <time>
