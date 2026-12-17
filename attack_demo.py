@@ -6,7 +6,7 @@ Usage:
   (suppression handled separately by suppression_monitor.py)
 """
 import socket, struct, time, sys, argparse
-sys.path.insert(0, '/home/rajesh/kavachnet')
+sys.path.insert(0, '.')
 from alert_writer import write_alert, init
 
 CIU_IP, CIU_PORT = '10.0.0.1', 5020
@@ -182,7 +182,7 @@ def _replay_scapy():
 
     # Check CIU log to verify replay was blocked
     try:
-        with open('/home/rajesh/kavachnet/ciu.log') as f:
+        with open('ciu.log') as f:
             lines = f.readlines()
         txn500_count = sum(1 for l in lines if 'txn=  500' in l)
         txn501_count = sum(1 for l in lines if 'txn=  501' in l)
@@ -206,7 +206,7 @@ def _replay_socket():
     on persistent connection. P4 drops txn=500 replay
     confirmed by CIU log (txn=500 appears once only).
     """
-    CIU_LOG = '/home/rajesh/kavachnet/ciu.log'
+    CIU_LOG = 'ciu.log'
 
     def count_txn(txn_id):
         try:
@@ -262,7 +262,7 @@ def demo_suppression():
     """
     import threading
     import subprocess as sp
-    sys.path.insert(0, '/home/rajesh/kavachnet')
+    sys.path.insert(0, '.')
     from suppression_monitor import monitor as run_monitor
 
     print('\n' + '='*65)
@@ -307,7 +307,7 @@ def demo_suppression():
     proc = sp.Popen(
         ['nsenter', '--net=/proc/1/ns/net',
          'python3', '-u',
-         '/home/rajesh/kavachnet/suppression_monitor.py',
+         'suppression_monitor.py',
          '--max-alerts', '1'],
         stdout=None, stderr=None
     )
