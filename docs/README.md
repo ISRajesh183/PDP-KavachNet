@@ -2,7 +2,6 @@
 
 **Version:** v6 (kavachnet_v6.p4)
 **Platform:** BMv2 simple_switch on Ubuntu 22.04 (WSL2)
-**Target hardware:** PYNQ-Z2 (TUL, element14 India)
 
 KavachNet is an inline P4-programmable security appliance for
 railway signalling OT networks. It detects and drops four attack
