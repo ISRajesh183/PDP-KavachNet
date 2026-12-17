@@ -4,7 +4,7 @@ import threading
 from http.server import HTTPServer, BaseHTTPRequestHandler
 import os
 
-ALERT_FILE = '/home/rajesh/kavachnet/alerts.json'
+ALERT_FILE = 'alerts.json'
 PORT       = 8888
 
 state      = {'alerts': [], 'stats': {'forwarded': 0, 'attacks': 0, 'dropped': 0}}
