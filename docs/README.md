@@ -78,30 +78,30 @@ sudo sysctl -w net.ipv4.tcp_timestamps=0
 
 ### Terminal 1 — Dashboard
 ```bash
-/home/rajesh/kavachnet/start_dashboard.sh
+start_dashboard.sh
 ```
 Open browser: http://localhost:8888
 
 ### Terminal 2 — SUMO GUI
 ```bash
-sumo-gui -c /home/rajesh/kavachnet/sumo/kavachnet.sumocfg \
+sumo/kavachnet.sumocfg \
          --remote-port 8813
 ```
 Do not press Play yet. Press Ctrl+A to fit view.
 
 ### Terminal 3 — Mininet + BMv2 P4 Switch
 ```bash
-sudo mn -c && sudo python3 /home/rajesh/kavachnet/kavachnet_topo.py
+kavachnet_topo.py
 ```
 
 Inside Mininet CLI:
 mininet> sh fuser -k 5020/tcp 2>/dev/null
-mininet> ciu python3 /home/rajesh/kavachnet/modbus_server.py /home/rajesh/kavachnet/ciu.log 2>&1 &
+mininet> ciu python3 modbus_server.py ciu.log 2>&1 &
 mininet> sh sleep 1
 
 ### Terminal 4 — Modbus Bridge (SUMO → Mininet)
 ```bash
-python3 /home/rajesh/kavachnet/modbus_bridge.py
+modbus_bridge.py
 ```
 When Terminal 4 shows `[KavachNet] Connected to SUMO`,
 press **Play** in the SUMO GUI window.
@@ -114,15 +114,15 @@ With trains moving in SUMO and bridge running, inside Mininet CLI:
 
 ### Attacks 1, 4 (Forged Source + Implausible Value)
 Run from attacker node (10.0.0.8 — not whitelisted):
-mininet> attacker python3 /home/rajesh/kavachnet/attack_demo.py --mode forged_implausible
+mininet> attacker python3 attack_demo.py --mode forged_implausible
 
 ### Attack 2 (Replay)
 Run from msdac1 node (10.0.0.5 — whitelisted, passes forged check):
-mininet> msdac1 python3 /home/rajesh/kavachnet/attack_demo.py --mode replay
+mininet> msdac1 python3 attack_demo.py --mode replay
 
 ### Attack 3 (Suppression)
 Run from msdac1 node:
-mininet> msdac1 python3 /home/rajesh/kavachnet/attack_demo.py --mode suppression
+mininet> msdac1 python3 attack_demo.py --mode suppression
 
 ---
 
@@ -132,13 +132,13 @@ mininet> msdac1 python3 /home/rajesh/kavachnet/attack_demo.py --mode suppression
 # Run from inside Mininet
 
 # Legitimate traffic through P4 switch
-msdac1 python3 /home/rajesh/kavachnet/attacks/test_modbus.py
+msdac1 python3 attacks/test_modbus.py
 
 # Replay detection (checks CIU log for txn gap)
-msdac1 python3 /home/rajesh/kavachnet/attacks/test_replay.py
+msdac1 python3 attacks/test_replay.py
 
 # Implausible value detection
-msdac1 python3 /home/rajesh/kavachnet/attacks/test_implausible.py
+msdac1 python3 attacks/test_implausible.py
 ```
 
 ---
@@ -147,7 +147,7 @@ msdac1 python3 /home/rajesh/kavachnet/attacks/test_implausible.py
 
 After running attack demo, check CIU log:
 ```bash
-cat /home/rajesh/kavachnet/ciu.log
+cat ciu.log
 ```
 Attack packets should be absent from the log.
 
@@ -196,7 +196,7 @@ echo "register_read KavachNetIngress.last_seen_timestamp 5" | \
 ## Compiling P4 Program
 
 ```bash
-cd /home/rajesh/kavachnet/p4
+cd p4
 p4c --target bmv2 --arch v1model \
     --output build/ \
     kavachnet_v6.p4
@@ -218,13 +218,13 @@ To capture Modbus traffic during demo, run in a separate terminal
 after Mininet is started:
 
 ```bash
-/home/rajesh/kavachnet/start_capture.sh
+start_capture.sh
 ```
 
 Then run attacks normally. Stop capture with Ctrl+C.
 
 Open in Wireshark on Windows:
-\wsl$\Ubuntu\home\rajesh\kavachnet\capture.pcap
+\wsl$\Ubuntu\home\kavachnet\capture.pcap
 
 
 **What to look for in Wireshark:**
