@@ -2,12 +2,12 @@
 # Run from outside Mininet after topology is up
 # Captures all Modbus traffic on CIU-facing switch port
 
-OUTFILE="/home/rajesh/kavachnet/capture.pcap"
+OUTFILE="capture.pcap"
 rm -f "$OUTFILE"
 
 echo "Starting packet capture on s1-eth1 (CIU port)..."
 echo "Output: $OUTFILE"
-echo "Open in Wireshark: \\\\wsl\$\\Ubuntu\\home\\rajesh\\kavachnet\\capture.pcap"
+echo "Open in Wireshark: \\\\wsl\$\\Ubuntu\\home\\capture.pcap"
 echo "Press Ctrl+C to stop capture"
 echo ""
 
