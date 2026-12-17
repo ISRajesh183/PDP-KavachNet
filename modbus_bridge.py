@@ -20,7 +20,7 @@ import struct
 import threading
 sys.path.append('/usr/share/sumo/tools')
 import traci
-sys.path.insert(0, '/home/rajesh/kavachnet')
+sys.path.insert(0, '.')
 try:
     from alert_writer import increment_forwarded as _inc_fwd
 except:
