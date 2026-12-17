@@ -1,6 +1,7 @@
 # KavachNet — P4-Programmable Inline OT Security Appliance
 
 **Version:** v6 (kavachnet_v6.p4)
+
 **Platform:** BMv2 simple_switch on Ubuntu 22.04 (WSL2)
 
 KavachNet is an inline P4-programmable security appliance for
@@ -24,12 +25,19 @@ reach field devices.
 ## File Structure
 
 kavachnet/
+
 ├── p4/
+
 │ ├── kavachnet_v6.p4 # Final P4 program — all 4 rules
+
 │ └── build/
+
 │   ├── kavachnet_v6.json # Compiled BMv2 target
+
 │   └── kavachnet_v6.p4i # P4 preprocessor output
+
 ├── attacks/
+
 │ ├── test_modbus.py # Legitimate traffic test
 │ ├── test_replay.py # Replay detection test
 │ ├── test_implausible.py # Implausible value test
