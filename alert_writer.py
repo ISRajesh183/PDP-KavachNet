@@ -9,7 +9,7 @@ import threading
 import time
 from control_plane import generate_alert_explanation
 
-ALERT_FILE = '/home/rajesh/kavachnet/alerts.json'
+ALERT_FILE = 'alerts.json'
 
 _lock  = threading.Lock()
 _state = {
