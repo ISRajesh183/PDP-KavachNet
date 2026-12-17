@@ -3,7 +3,7 @@ KavachNet Replay Attack Test
 
 Run from the legitimate MSDAC-1 Mininet host:
 
-mininet> msdac1 python3 /home/rajesh/kavachnet/test_replay.py
+mininet> msdac1 python3 test_replay.py
 
 The first packet establishes a legitimate transaction ID.
 The second packet reuses the same transaction ID and should
