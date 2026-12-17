@@ -1,4 +1,4 @@
-# KavachNet — P4-Programmable Inline OT Security Appliance
+# KavachNet: P4-Programmable Inline OT Security Appliance
 
 **Version:** v6 (kavachnet_v6.p4)
 
