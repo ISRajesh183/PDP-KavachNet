@@ -1,6 +1,6 @@
 """Test implausible value detection — v5"""
 import socket, struct, time, sys
-sys.path.insert(0, '/home/rajesh/kavachnet')
+sys.path.insert(0, '.')
 
 CIU_IP, CIU_PORT = '10.0.0.1', 5020
 
