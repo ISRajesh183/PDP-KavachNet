@@ -12,8 +12,8 @@ import threading
 from datetime import datetime
 
 # BMv2 runtime API
-sys.path.append('/home/rajesh/behavioral-model/tools')
-sys.path.append('/home/rajesh/behavioral-model/targets/simple_switch')
+sys.path.append('../behavioral-model/tools')
+sys.path.append('../behavioral-model/targets/simple_switch')
 
 logging.basicConfig(
     level=logging.INFO,
@@ -239,7 +239,7 @@ class DigestReceiver:
     def connect_thrift(self):
         """Connect to BMv2 Thrift server."""
         try:
-            sys.path.insert(0, '/home/rajesh/behavioral-model/tools')
+            sys.path.insert(0, '../behavioral-model/tools')
             from runtime_CLI import RuntimeAPI, PreType
             from thrift.transport import TSocket, TTransport
             from thrift.protocol import TBinaryProtocol
